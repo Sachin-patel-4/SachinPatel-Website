@@ -2,26 +2,91 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sachin Patel - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sachin Patel - Accessibility and Technical Support Specialist</title>
+    <meta name="description" content="Sachin Patel supports braille displays and DAISY products, carries out accessibility testing with screen readers, and builds accessibility software such as BrailleBridge.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f3d78'/%3E%3Ctext x='32' y='44' font-family='system-ui,-apple-system,sans-serif' font-size='30' font-weight='600' fill='%23ffffff' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#0f3d78">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
-    <header>
-        <h1>Welcome to Sachin Patel's Website</h1>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">Sachin Patel</a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
+
     <main id="main" tabindex="-1">
-        <p>Hi, I'm Sachin Patel, an Accessibility-Focused Customer &amp; Technical Support Specialist. I am passionate about delivering exceptional customer service and ensuring inclusive, accessible experiences for all users.</p>
-        <nav aria-label="Main">
-            <ul>
-                <li><a href="resume.html">View My Resume</a></li>
-                <li><a href="contact.html">Contact Me</a></li>
-            </ul>
-        </nav>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Accessibility &amp; technical support</p>
+                    <h1 id="hero-title">Sachin Patel</h1>
+                    <p class="lede">I am an Accessibility-Focused Customer &amp; Technical Support Specialist. I am passionate about delivering exceptional customer service and ensuring inclusive, accessible experiences for all users.</p>
+                    <ul class="actions">
+                        <li><a class="btn btn-primary" href="resume.html">View my resume</a></li>
+                        <li><a class="btn btn-outline" href="contact.html">Contact me</a></li>
+                    </ul>
+                    <p class="download"><a href="Sachin-Patel-CV.pdf" download="Sachin-Patel-CV.pdf">Download CV (PDF)</a></p>
+                </div>
+                <div class="hero-photo">
+                    <img src="sachin-patel.jpg" width="600" height="819" alt="Sachin Patel, wearing sunglasses and a maroon bandhgala, photographed in a garden.">
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="what-i-do">
+            <div class="wrap">
+                <h2 id="what-i-do">What I do</h2>
+                <div class="cards">
+                    <article class="card">
+                        <h3>Technical support</h3>
+                        <p>Customer support for braille displays and DAISY products, over email, WhatsApp, phone and Zoom, from the first report to the fix.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Accessibility testing</h3>
+                        <p>Testing products and software with TalkBack, Narrator, JAWS and VoiceOver. Every software release ships only after my approval.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Building tools</h3>
+                        <p>I built BrailleBridge, an Android app in Kotlin that puts PDF, DOCX, EPUB and BRF documents on a braille display.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-tint" aria-labelledby="currently">
+            <div class="wrap">
+                <h2 id="currently">Currently</h2>
+                <p class="now">Technical Support at <strong>Orbit Research</strong>, through Encore Research LLP, since January 2026.</p>
+                <p>Before that I taught and ran a school as an administrator for Tata Trust, and worked in training and placement and in customer care. My full history, skills and education are on the resume page.</p>
+                <p><a href="resume.html">Read the full resume</a></p>
+            </div>
+        </section>
     </main>
-    <footer>
-        <p>Connect with me on <a href="https://www.linkedin.com/in/sachin-patel-5b206a1ba" target="_blank" rel="noopener">LinkedIn</a>.</p>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <div>
+                <p class="footer-brand">Sachin Patel</p>
+                <p class="footer-note">Accessibility-focused customer &amp; technical support specialist.</p>
+            </div>
+            <ul class="footer-links">
+                <li><a href="mailto:sachinpatel78456@gmail.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/sachin-patel-5b206a1ba">LinkedIn</a></li>
+                <li><a href="https://github.com/Sachin-patel-4">GitHub</a></li>
+                <li><a href="Sachin-Patel-CV.pdf" download="Sachin-Patel-CV.pdf">CV (PDF)</a></li>
+            </ul>
+        </div>
     </footer>
 </body>
 </html>
