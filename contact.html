@@ -2,68 +2,114 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contact Sachin Patel</title>
+    <meta name="description" content="Contact Sachin Patel by email, LinkedIn, or the message form on this page.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f3d78'/%3E%3Ctext x='32' y='44' font-family='system-ui,-apple-system,sans-serif' font-size='30' font-weight='600' fill='%23ffffff' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#0f3d78">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
-    <header>
-        <h1>Contact Me</h1>
-    </header>
-    <main id="main" tabindex="-1">
-        <!-- Success message (hidden by default) -->
-        <div id="successMessage" class="alert success" role="alert" aria-live="polite" style="display: none;">
-            ✅ Message sent successfully! I'll respond shortly.
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">Sachin Patel</a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                </ul>
+            </nav>
         </div>
+    </header>
 
-        <!-- Contact Form -->
-        <form id="contactForm" action="https://formspree.io/f/mqaeqoae" method="POST">
-            <!-- Name -->
-            <div class="form-group">
-                <label for="name">Name:</label>
-                <input 
-                    type="text" 
-                    id="name" 
-                    name="name" 
-                    required 
-                    aria-required="true"
-                    placeholder="Enter your name"
-                >
+    <main id="main" tabindex="-1">
+        <div class="wrap contact-body">
+            <h1>Contact Me</h1>
+            <p>Send a message with the form below, or write to <a href="mailto:sachinpatel78456@gmail.com">sachinpatel78456@gmail.com</a>.</p>
+
+            <!-- Success message (hidden by default) -->
+            <div id="successMessage" class="alert success" role="alert" aria-live="polite" style="display: none;">
+                ✅ Message sent successfully! I'll respond shortly.
             </div>
 
-            <!-- Email -->
-            <div class="form-group">
-                <label for="email">Email:</label>
-                <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
-                    required 
-                    aria-required="true"
-                    placeholder="Enter your email"
-                >
-            </div>
+            <!-- Contact Form -->
+            <div class="contact-grid">
+                <form id="contactForm" class="form-card" action="https://formspree.io/f/mqaeqoae" method="POST">
+                    <p class="form-note">All fields are required.</p>
 
-            <!-- Message -->
-            <div class="form-group">
-                <label for="message">Message:</label>
-                <textarea 
-                    id="message" 
-                    name="message" 
-                    rows="5" 
-                    required 
-                    aria-required="true"
-                    placeholder="Type your message here..."
-                ></textarea>
-            </div>
+                    <!-- Name -->
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            autocomplete="name"
+                            required 
+                            aria-required="true"
+                            placeholder="Enter your name"
+                        >
+                    </div>
 
-            <!-- Submit Button -->
-            <button type="submit" class="submit-btn">Send Message</button>
-        </form>
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            autocomplete="email"
+                            required 
+                            aria-required="true"
+                            placeholder="Enter your email"
+                        >
+                    </div>
+
+                    <!-- Message -->
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            rows="5" 
+                            required 
+                            aria-required="true"
+                            placeholder="Type your message here..."
+                        ></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+
+                <aside class="contact-aside" aria-labelledby="other-ways">
+                    <h2 id="other-ways">Other ways to reach me</h2>
+                    <ul>
+                        <li><span class="label">Email</span><a href="mailto:sachinpatel78456@gmail.com">sachinpatel78456@gmail.com</a></li>
+                        <li><span class="label">Phone</span><a href="tel:+916355578456">6355578456</a></li>
+                        <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/sachin-patel-5b206a1ba">linkedin.com/in/sachin-patel-5b206a1ba</a></li>
+                    </ul>
+                </aside>
+                </div>
+        </div>
     </main>
-    <footer>
-        <p><a href="index.html">Back to Home</a></p>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <div>
+                <p class="footer-brand">Sachin Patel</p>
+                <p class="footer-note">Accessibility-focused customer &amp; technical support specialist.</p>
+            </div>
+            <ul class="footer-links">
+                <li><a href="mailto:sachinpatel78456@gmail.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/sachin-patel-5b206a1ba">LinkedIn</a></li>
+                <li><a href="https://github.com/Sachin-patel-4">GitHub</a></li>
+                <li><a href="Sachin-Patel-CV.pdf" download="Sachin-Patel-CV.pdf">CV (PDF)</a></li>
+            </ul>
+        </div>
     </footer>
 
     <!-- Form Submission Script -->
