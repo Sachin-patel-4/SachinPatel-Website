@@ -1,250 +1,758 @@
-/* Global Styles */
-* {
+/* ==========================================================================
+   Sachin Patel - personal site
+   One stylesheet for index.html, resume.html and contact.html.
+   Type and spacing are set in rem so the layout follows the reader's
+   browser and system font size. Colours meet WCAG 2.2 AA or better.
+   ========================================================================== */
+
+/* Design tokens ----------------------------------------------------------- */
+:root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --ink: #111820;
+    --muted: #4b5768;
+    --line: #d5dde8;
+    --field-line: #b9c4d4;
+    --brand: #0f3d78;          /* header band: 10.7:1 against white text */
+    --brand-dark: #092a55;     /* footer */
+    --link: #0a4a9c;
+    --link-hover: #062f68;
+    --focus: #0b3d91;
+    --tint: #e9eff8;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(13, 26, 45, 0.08);
+    --shadow-md: 0 18px 40px rgba(9, 42, 85, 0.16);
+    --measure: 66ch;
+    --wrap: 68rem;
+
+    /* Type scale, fluid between phone and desktop */
+    --step-0: 0.9375rem;
+    --step-1: clamp(1rem, 0.97rem + 0.16vw, 1.075rem);
+    --step-2: clamp(1.3rem, 1.16rem + 0.6vw, 1.6rem);
+    --step-3: clamp(1.6rem, 1.36rem + 1.1vw, 2.05rem);
+    --step-4: clamp(2.1rem, 1.55rem + 2.4vw, 2.95rem);
+}
+
+/* Base ------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern font stack */
-    line-height: 1.6;
-    color: #333;
-    background-color: #f8f9fa; /* Softer background */
     display: flex;
     flex-direction: column;
-    min-height: 100vh; /* Ensure footer sticks to bottom */
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: var(--step-1);
+    line-height: 1.65;
+    overflow-wrap: break-word;
 }
 
-/* Header Styles */
-header {
-    background-color: #0062cc; /* Deeper blue so header text passes WCAG AA */
-    color: #fff;
-    padding: 20px;
-    text-align: center;
-    margin-bottom: 20px; /* Space below header */
+h1,
+h2,
+h3 {
+    margin: 0;
+    line-height: 1.2;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
 }
 
-header a {
-    color: #ffffff;
+h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.022em;
+}
+
+h2 {
+    font-size: var(--step-3);
+}
+
+h3 {
+    font-size: 1.08rem;
+}
+
+p {
+    margin: 0 0 1rem;
+    max-width: var(--measure);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+ul,
+ol {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+}
+
+li {
+    max-width: var(--measure);
+}
+
+li > ul {
+    margin-top: 0.4rem;
+}
+
+a {
+    color: var(--link);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
 }
 
-header a:hover,
-header a:focus {
-    color: #ffffff;
-    text-decoration: underline;
+a:hover {
+    color: var(--link-hover);
     text-decoration-thickness: 2px;
 }
 
-header h1 {
-    font-size: 2.5rem; /* Use rem for scalability */
-    margin-bottom: 10px;
+img {
+    max-width: 100%;
 }
 
-
-/* CV download link in the header */
-.cv-download {
-    margin-top: 14px;
-}
-
-.cv-download a {
-    display: inline-block;
-    padding: 10px 18px;
-    background-color: #ffffff;
-    color: #0056b3;
-    font-weight: 600;
-    text-decoration: none;
-    border: 2px solid #ffffff;
-    border-radius: 4px;
-}
-
-.cv-download a:hover,
-.cv-download a:focus {
-    background-color: #004494;
-    color: #ffffff;
-    text-decoration: underline;
-}
-
-
-/* Main Styles */
-main {
-    flex: 1; /* Allow main content to take up available space */
-    padding: 20px;
-    max-width: 960px; /* Set a maximum width for larger screens */
-    margin: 0 auto; /* Center the main content */
-}
-
-main p {
-    font-size: 1rem;
-    margin-bottom: 20px;
-}
-
-
-/* Nav Styles */
-nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    text-align: center; /* Center the navigation */
-}
-
-nav li {
-    display: inline; /* Make list items horizontal */
-    margin: 0 15px; /* Add spacing between items */
-}
-
-nav a {
-    color: #007bff;
-    text-decoration: none;
-    font-weight: 500; /* Slightly bolder font */
-    transition: color 0.3s ease; /* Smooth color transition on hover */
-}
-
-nav a:hover {
-    color: #0056b3; /* Darker blue on hover */
-}
-
-
-
-/* Footer Styles */
-footer {
-    background-color: #343a40; /* Darker footer */
-    color: #fff;
-    padding: 10px;
-    text-align: center;
-    margin-top: 20px; /* Space above footer */
-}
-
-footer p {
-    font-size: 0.9rem;
-    margin-bottom: 0; /* Remove default margin */
-}
-
-footer a {
-    color: #007bff;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-footer a:hover {
-    color: #0056b3;
-}
-
-/* Resume Page Styles */
-.resume-page {
-    padding: 20px;
-}
-
-.resume-page h2 {
-    font-size: 1.8rem;
-    margin-bottom: 10px;
-    color: #343a40; /* Darker heading color */
-}
-
-.resume-page ul {
-    list-style-type: disc; /* Use bullet points */
-    padding-left: 20px; /* Indent list items */
-    margin-bottom: 20px;
-}
-
-.resume-page li {
-    margin-bottom: 10px;
-}
-
-
-/* Contact Page Styles */
-.contact-page {
-    padding: 20px;
-    max-width: 600px; /* Limit form width */
-    margin: 0 auto; /* Center the form */
-}
-
-.contact-page h2 {
-    font-size: 1.8rem;
-    margin-bottom: 10px;
-    color: #343a40;
-}
-
-.contact-page form {
-    margin-top: 20px;
-}
-
-.contact-page label {
-    display: block;
-    margin-bottom: 5px; /* Reduce label spacing */
-    font-weight: 500;
-}
-
-.contact-page input[type="text"],
-.contact-page input[type="email"],
-.contact-page input[type="tel"], /* Include tel input */
-.contact-page textarea {
+/* Shared layout ---------------------------------------------------------- */
+.wrap {
     width: 100%;
-    padding: 10px;
-    margin-bottom: 15px; /* Adjust input spacing */
-    border: 1px solid #ced4da; /* Softer border color */
-    border-radius: 5px;
-    transition: border-color 0.3s ease; /* Smooth border transition */
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
-.contact-page input:focus,
-.contact-page textarea:focus {
-    border-color: #80bdff; /* Highlight border on focus */
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Add a subtle box shadow */
+main {
+    flex: 1 0 auto;
 }
 
-
-.contact-page button[type="submit"] {
-    background-color: #007bff;
-    color: #fff;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.contact-page button[type="submit"]:hover {
-    background-color: #0056b3;
-}
-
-/* Skip to content link (visible only when focused) */
+/* Skip link -------------------------------------------------------------- */
 .skip-link {
     position: absolute;
-    top: 0;
-    left: -9999px;
+    top: -5rem;
+    left: 1rem;
     z-index: 100;
-    background-color: #fff;
-    color: #0b3d91;
-    padding: 10px 16px;
-    border: 3px solid #0b3d91;
-    border-radius: 5px;
+    padding: 0.6rem 1rem;
+    border: 3px solid var(--brand);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+    color: var(--brand);
     font-weight: 700;
     text-decoration: underline;
 }
 
 .skip-link:focus {
-    left: 0;
+    top: 1rem;
 }
 
-/* Visible keyboard focus indicator */
+/* Site header and navigation --------------------------------------------- */
+.site-header {
+    background-color: var(--brand);
+    color: #ffffff;
+}
+
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
+    padding-block: 0.85rem;
+}
+
+.brand {
+    color: #ffffff;
+    font-size: 1.02rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav li {
+    max-width: none;
+    margin: 0;
+}
+
+.site-nav a {
+    display: inline-block;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    color: #eaf1fb;
+    font-size: 0.96rem;
+    text-decoration: none;
+}
+
+.site-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+/* Current page: weight plus a rule, never colour alone */
+.site-nav a[aria-current="page"] {
+    color: #ffffff;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+}
+
+/* Buttons ---------------------------------------------------------------- */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+.actions li {
+    max-width: none;
+    margin: 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.15rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-primary {
+    border-color: var(--brand);
+    background-color: var(--brand);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    border-color: var(--brand-dark);
+    background-color: var(--brand-dark);
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.btn-outline {
+    border-color: var(--brand);
+    background-color: transparent;
+    color: var(--brand);
+}
+
+.btn-outline:hover {
+    background-color: var(--tint);
+    color: var(--brand-dark);
+    text-decoration: underline;
+}
+
+/* Home: hero ------------------------------------------------------------- */
+.hero {
+    padding-block: clamp(2rem, 6vw, 4rem) clamp(2.5rem, 7vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+    background-color: var(--surface);
+}
+
+.hero-grid {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: center;
+}
+
+.eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--brand);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin-bottom: 0.6rem;
+}
+
+.lede {
+    max-width: 46ch;
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: clamp(1.08rem, 1rem + 0.45vw, 1.28rem);
+    line-height: 1.55;
+}
+
+.download {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.hero-photo {
+    margin: 0;
+    justify-self: center;
+}
+
+.hero-photo img {
+    display: block;
+    width: clamp(11rem, 30vw, 16.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--tint);
+    box-shadow: 0 0 0 1px var(--line), var(--shadow-md);
+    object-fit: cover;
+    object-position: 50% 8%;
+}
+
+/* Home: sections --------------------------------------------------------- */
+.section {
+    padding-block: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.section-tint {
+    border-block: 1px solid var(--line);
+    background-color: var(--tint);
+}
+
+.section h2 {
+    margin-bottom: 0.5rem;
+}
+
+.section > .wrap > p {
+    color: var(--muted);
+}
+
+.section .now {
+    color: var(--ink);
+    font-size: 1.1rem;
+}
+
+.cards {
+    display: grid;
+    gap: 1.15rem;
+    margin-top: 1.6rem;
+}
+
+.card {
+    padding: 1.35rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.card h3 {
+    margin-bottom: 0.45rem;
+}
+
+.card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step-0);
+}
+
+.now {
+    max-width: var(--measure);
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+}
+
+.now strong {
+    font-weight: 650;
+}
+
+/* Resume page: name block ------------------------------------------------ */
+.page-head {
+    padding-block: clamp(1.75rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--line);
+    background-color: var(--surface);
+}
+
+.page-head-inner {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.avatar {
+    display: block;
+    width: clamp(6rem, 15vw, 8.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--tint);
+    box-shadow: 0 0 0 1px var(--line);
+    object-fit: cover;
+    object-position: 50% 8%;
+}
+
+.role {
+    margin: 0.4rem 0 1rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.6rem;
+    margin: 0 0 1.35rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 52em) {
+    .contact-list {
+        display: grid;
+        grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+        column-gap: 3rem;
+        row-gap: 0.25rem;
+    }
+}
+
+.contact-list li {
+    max-width: none;
+    margin: 0;
+    min-width: 0;
+}
+
+.contact-list a {
+    overflow-wrap: anywhere;
+}
+
+.contact-list .label {
+    color: var(--muted);
+}
+
+/* Resume page: body ------------------------------------------------------ */
+.resume-body {
+    padding-block: clamp(1.75rem, 4vw, 2.75rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.toc {
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+}
+
+.toc-title {
+    margin: 0 0 0.6rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+}
+
+.toc li {
+    max-width: none;
+    margin: 0;
+}
+
+.resume-section {
+    padding-block: clamp(1.5rem, 3vw, 2rem);
+    border-top: 1px solid var(--line);
+}
+
+.resume-section:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.resume-section > h2 {
+    margin-bottom: 1rem;
+    font-size: var(--step-2);
+}
+
+.entry + .entry {
+    margin-top: 1.7rem;
+}
+
+.entry h3 {
+    margin-bottom: 0.1rem;
+}
+
+.meta {
+    margin: 0 0 0.6rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.entry > p {
+    margin-bottom: 0.5rem;
+}
+
+.entry ul,
+.plain-list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.15rem;
+}
+
+.entry li,
+.plain-list li {
+    margin-bottom: 0.35rem;
+}
+
+.entry li::marker,
+.plain-list li::marker {
+    color: var(--brand);
+}
+
+.plain-list {
+    margin-top: 0;
+}
+
+/* Contact page ----------------------------------------------------------- */
+.contact-body {
+    padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.contact-grid {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+    margin-top: 1.5rem;
+}
+
+.contact-grid > * {
+    min-width: 0;
+}
+
+@media (min-width: 54em) {
+    .contact-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    }
+}
+
+.contact-aside {
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--tint);
+}
+
+.contact-aside h2 {
+    margin-bottom: 0.75rem;
+    font-size: var(--step-2);
+}
+
+.contact-aside ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--step-0);
+}
+
+.contact-aside li {
+    max-width: none;
+    margin-bottom: 0.6rem;
+}
+
+.contact-aside li:last-child {
+    margin-bottom: 0;
+}
+
+.contact-aside .label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.form-card {
+    width: 100%;
+    max-width: min(40rem, 100%);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.form-note {
+    margin-bottom: 1.25rem;
+    color: var(--muted);
+    font-size: var(--step-0);
+}
+
+.form-group {
+    margin-bottom: 1.15rem;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.form-card input[type="text"],
+.form-card input[type="email"],
+.form-card input[type="tel"],
+.form-card textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--field-line);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.45;
+}
+
+.form-card input:hover,
+.form-card textarea:hover {
+    border-color: #8f9db1;
+}
+
+.form-card textarea {
+    min-height: 9.5rem;
+    resize: vertical;
+}
+
+.submit-btn {
+    padding: 0.75rem 1.4rem;
+    border: 2px solid var(--brand);
+    border-radius: var(--radius-sm);
+    background-color: var(--brand);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    border-color: var(--brand-dark);
+    background-color: var(--brand-dark);
+}
+
+.submit-btn:disabled {
+    border-color: #5c6b81;
+    background-color: #5c6b81;
+    cursor: progress;
+}
+
+/* Success message (shown by the page's own script) */
+.alert.success {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #155724;
+    border-radius: var(--radius-sm);
+    background-color: #d4edda;
+    color: #155724;
+    font-size: var(--step-0);
+}
+
+/* Footer ----------------------------------------------------------------- */
+.site-footer {
+    margin-top: auto;
+    padding-block: clamp(1.75rem, 4vw, 2.5rem);
+    background-color: var(--brand-dark);
+    color: #dbe6f5;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+}
+
+.footer-brand {
+    margin: 0 0 0.2rem;
+    color: #ffffff;
+    font-weight: 650;
+}
+
+.footer-note {
+    max-width: 34ch;
+    margin: 0;
+    color: #c3d3e8;
+    font-size: 0.92rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+}
+
+.footer-links li {
+    max-width: none;
+    margin: 0;
+}
+
+.site-footer a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
+    text-underline-offset: 0.22em;
+}
+
+.site-footer a:hover {
+    color: #ffffff;
+    text-decoration-color: #ffffff;
+    text-decoration-thickness: 2px;
+}
+
+/* Keyboard focus --------------------------------------------------------- */
+/* Always visible on keyboard focus, never on a mouse click */
 a:focus,
 button:focus,
 input:focus,
 textarea:focus,
 select:focus,
 [tabindex]:focus {
-    outline: 3px solid #0b3d91;
-    outline-offset: 2px;
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
 }
 
-/* Hide the ring for mouse clicks, keep it for keyboard and screen-reader use */
 a:focus:not(:focus-visible),
 button:focus:not(:focus-visible),
 input:focus:not(:focus-visible),
 textarea:focus:not(:focus-visible),
-select:focus:not(:focus-visible),
-[tabindex]:focus:not(:focus-visible) {
+select:focus:not(:focus-visible) {
     outline: none;
 }
 
@@ -254,24 +762,131 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-    outline: 3px solid #0b3d91;
-    outline-offset: 2px;
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
 }
 
-/* Header links sit on the blue band: use a white ring so focus stays visible there */
-header a:focus,
-header a:focus-visible {
+/* Rings on the blue bands stay white so they remain visible */
+.site-header a:focus,
+.site-header a:focus-visible,
+.site-footer a:focus,
+.site-footer a:focus-visible,
+.btn-primary:focus,
+.btn-primary:focus-visible,
+.submit-btn:focus,
+.submit-btn:focus-visible,
+.skip-link:focus,
+.skip-link:focus-visible {
     outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* The form fields keep a dark ring on white */
+.form-card input:focus-visible,
+.form-card textarea:focus-visible {
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
 }
 
-/* Success Message Styles */
-#successMessage {
-    background-color: #d4edda; /* Lighter green */
-    color: #155724; /* Darker green text */
-    padding: 10px;
-    border: 1px solid #155724;
-    border-radius: 5px;
-    margin-top: 10px; /* Add some top margin */
-    display: none; /* Initially hidden */
+/* Wider screens ---------------------------------------------------------- */
+@media (min-width: 44em) {
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .list-columns {
+        columns: 2;
+        column-gap: 2.5rem;
+    }
+
+    .list-columns li {
+        break-inside: avoid;
+    }
+}
+
+@media (min-width: 52em) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    }
+}
+
+@media (min-width: 46em) {
+    .page-head-inner {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 2rem;
+    }
+}
+
+/* Reader preferences ----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .btn,
+    .submit-btn,
+    .skip-link {
+        border: 2px solid ButtonText;
+    }
+
+    .site-nav a[aria-current="page"] {
+        text-decoration: underline;
+        outline: 2px solid ButtonText;
+    }
+}
+
+/* Print (the resume page prints cleanly) --------------------------------- */
+@media print {
+    body {
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+    }
+
+    .site-header,
+    .site-footer,
+    .skip-link,
+    .toc,
+    .cv-download {
+        display: none;
+    }
+
+    .wrap {
+        max-width: none;
+        padding-inline: 0;
+    }
+
+    .page-head,
+    .section-tint {
+        background-color: #ffffff;
+    }
+
+    .avatar {
+        width: 22mm;
+        box-shadow: none;
+    }
+
+    a {
+        color: #000000;
+    }
+
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+    }
+
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    .entry,
+    .resume-section {
+        break-inside: avoid-page;
+    }
 }
